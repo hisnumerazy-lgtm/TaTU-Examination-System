@@ -48,15 +48,6 @@ A complete web-based Online Examination and Result Management System built with 
 
 6. Open your browser and go to: **http://127.0.0.1:5000**
 
-### Default Login Credentials
-
-| Role     | Username          | Password   |
-|----------|-------------------|------------|
-| Admin    | admin             | admin123   |
-| Lecturer | lecturer1         | lecturer123|
-| Student  | student1          | student123 |
-
-**Important**: Change these passwords after first login in a real deployment.
 
 ### Project Structure
 
