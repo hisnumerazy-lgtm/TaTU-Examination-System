@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}My Exams{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-file-earmark-text"></i> My Exams</h2>
+    <a href="{{ url_for('lecturer_create_exam') }}" class="btn btn-tatu"><i class="bi bi-plus-lg"></i> Create Exam</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        {% if exams %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Course</th>
+                        <th>Questions</th>
+                        <th>Total Marks</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for exam in exams %}
+                    <tr>
+                        <td><strong>{{ exam.title }}</strong></td>
+                        <td>{{ exam.course.code }} - {{ exam.course.title }}</td>
+                        <td>{{ exam.questions|length }}</td>
+                        <td>{{ exam.total_marks }}</td>
+                        <td>{{ exam.duration_minutes }} min</td>
+                        <td>
+                            {% if exam.is_published %}
+                                <span class="badge bg-success">Published</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Draft</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ url_for('lecturer_manage_questions', exam_id=exam.id) }}" class="btn btn-outline-primary" title="Manage Questions">
+                                    <i class="bi bi-list-check"></i>
+                                </a>
+                                <a href="{{ url_for('lecturer_exam_results', exam_id=exam.id) }}" class="btn btn-outline-success" title="View Results">
+                                    <i class="bi bi-bar-chart"></i>
+                                </a>
+                                <a href="{{ url_for('lecturer_toggle_exam', exam_id=exam.id) }}" class="btn btn-outline-warning" title="Toggle Publish">
+                                    <i class="bi bi-toggle-on"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-5">No exams created yet. Click "Create Exam" to get started.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

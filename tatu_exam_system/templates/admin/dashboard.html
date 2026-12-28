@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Admin Dashboard</h2>
+    <span class="text-muted">Welcome, {{ current_user.full_name }}</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="card stat-card p-3">
+            <div class="stat-number">{{ stats.total_users }}</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card stat-card p-3">
+            <div class="stat-number">{{ stats.total_students }}</div>
+            <div class="stat-label">Students</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card stat-card p-3">
+            <div class="stat-number">{{ stats.total_lecturers }}</div>
+            <div class="stat-label">Lecturers</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card stat-card p-3">
+            <div class="stat-number">{{ stats.total_courses }}</div>
+            <div class="stat-label">Courses</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card stat-card p-3">
+            <div class="stat-number">{{ stats.total_exams }}</div>
+            <div class="stat-label">Exams</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="card stat-card p-3">
+            <div class="stat-number">{{ stats.total_results }}</div>
+            <div class="stat-label">Results</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clock-history"></i> Recent Results</span>
+        <a href="{{ url_for('admin_results') }}" class="btn btn-sm btn-light">View All</a>
+    </div>
+    <div class="card-body p-0">
+        {% if recent_results %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Exam</th>
+                        <th>Score</th>
+                        <th>Grade</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in recent_results %}
+                    <tr>
+                        <td>{{ r.student.full_name }}</td>
+                        <td>{{ r.exam.title }}</td>
+                        <td>{{ r.score }}/{{ r.total_marks }} ({{ r.percentage }}%)</td>
+                        <td><span class="badge grade-{{ r.grade }}">{{ r.grade }}</span></td>
+                        <td>{{ r.submitted_at.strftime('%d %b %Y %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-4">No results yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

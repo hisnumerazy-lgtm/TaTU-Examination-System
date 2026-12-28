@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Result Details{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-clipboard-check"></i> Result Details</h2>
+    <a href="{{ url_for('student_results') }}" class="btn btn-outline-secondary">Back to Results</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                {{ exam.title }}
+            </div>
+            <div class="card-body">
+                <p><strong>Course:</strong> {{ exam.course.code }} - {{ exam.course.title }}</p>
+                <p><strong>Submitted:</strong> {{ result.submitted_at.strftime('%d %B %Y at %H:%M') }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h1 class="display-4 text-primary">{{ result.percentage }}%</h1>
+                <p class="mb-1">{{ result.score }} out of {{ result.total_marks }}</p>
+                <span class="badge grade-{{ result.grade }} fs-4 px-4 py-2">{{ result.grade }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        Question Review
+    </div>
+    <div class="card-body">
+        {% for q in questions %}
+        {% set selected = answers.get(q.id|string, '') %}
+        {% set is_correct = selected == q.correct_option %}
+        <div class="mb-4 p-3 rounded {% if is_correct %}bg-success bg-opacity-10{% else %}bg-danger bg-opacity-10{% endif %}">
+            <div class="d-flex justify-content-between">
+                <strong>Q{{ loop.index }}. {{ q.question_text }}</strong>
+                <span>
+                    {% if is_correct %}
+                        <i class="bi bi-check-circle-fill text-success"></i> Correct
+                    {% else %}
+                        <i class="bi bi-x-circle-fill text-danger"></i> Incorrect
+                    {% endif %}
+                    <span class="badge bg-secondary ms-2">{{ q.marks }} mark(s)</span>
+                </span>
+            </div>
+            <div class="mt-2 small">
+                <div class="{% if selected == 'A' %}fw-bold{% endif %}">
+                    A. {{ q.option_a }}
+                    {% if q.correct_option == 'A' %}<span class="text-success">(Correct)</span>{% endif %}
+                    {% if selected == 'A' and not is_correct %}<span class="text-danger">(Your answer)</span>{% endif %}
+                </div>
+                <div class="{% if selected == 'B' %}fw-bold{% endif %}">
+                    B. {{ q.option_b }}
+                    {% if q.correct_option == 'B' %}<span class="text-success">(Correct)</span>{% endif %}
+                    {% if selected == 'B' and not is_correct %}<span class="text-danger">(Your answer)</span>{% endif %}
+                </div>
+                <div class="{% if selected == 'C' %}fw-bold{% endif %}">
+                    C. {{ q.option_c }}
+                    {% if q.correct_option == 'C' %}<span class="text-success">(Correct)</span>{% endif %}
+                    {% if selected == 'C' and not is_correct %}<span class="text-danger">(Your answer)</span>{% endif %}
+                </div>
+                <div class="{% if selected == 'D' %}fw-bold{% endif %}">
+                    D. {{ q.option_d }}
+                    {% if q.correct_option == 'D' %}<span class="text-success">(Correct)</span>{% endif %}
+                    {% if selected == 'D' and not is_correct %}<span class="text-danger">(Your answer)</span>{% endif %}
+                </div>
+                {% if not selected %}
+                <div class="text-muted mt-1"><em>You did not answer this question.</em></div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

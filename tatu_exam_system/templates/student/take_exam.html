@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Taking Exam - {{ exam.title }}{% endblock %}
+
+{% block content %}
+<div class="exam-timer mb-4" id="exam-timer">
+    <i class="bi bi-clock"></i> Time Remaining: Loading...
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4 class="mb-0">{{ exam.title }}</h4>
+        <small>{{ exam.course.code }} | {{ exam.duration_minutes }} minutes | {{ exam.total_marks }} marks</small>
+    </div>
+    {% if exam.description %}
+    <div class="card-body bg-light">
+        <strong>Instructions:</strong> {{ exam.description }}
+    </div>
+    {% endif %}
+</div>
+
+<form id="exam-form">
+    {% for q in questions %}
+    <div class="card question-card mb-3">
+        <div class="card-body">
+            <h6 class="mb-3">
+                <span class="badge bg-primary me-2">Q{{ loop.index }}</span>
+                {{ q.question_text }}
+                <span class="badge bg-secondary float-end">{{ q.marks }} mark(s)</span>
+            </h6>
+            
+            <div class="options">
+                <label class="option-label">
+                    <input type="radio" name="q_{{ q.id }}" value="A" class="form-check-input me-2">
+                    <span><strong>A.</strong> {{ q.option_a }}</span>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q_{{ q.id }}" value="B" class="form-check-input me-2">
+                    <span><strong>B.</strong> {{ q.option_b }}</span>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q_{{ q.id }}" value="C" class="form-check-input me-2">
+                    <span><strong>C.</strong> {{ q.option_c }}</span>
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q_{{ q.id }}" value="D" class="form-check-input me-2">
+                    <span><strong>D.</strong> {{ q.option_d }}</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="d-grid gap-2 mb-5">
+        <button type="button" id="submit-exam-btn" class="btn btn-tatu btn-lg">
+            <i class="bi bi-send-check"></i> Submit Exam
+        </button>
+    </div>
+</form>
+
+<!-- Result Modal -->
+<div class="modal fade" id="resultModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-check-circle"></i> Exam Submitted Successfully</h5>
+            </div>
+            <div class="modal-body text-center py-4">
+                <h2 id="modal-score" class="text-primary"></h2>
+                <p id="modal-percentage" class="fs-4"></p>
+                <p>Grade: <span id="modal-grade" class="badge fs-5"></span></p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <a href="#" id="view-result-link" class="btn btn-tatu">View Detailed Result</a>
+                <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const durationMinutes = {{ exam.duration_minutes }};
+    const examId = {{ exam.id }};
+    
+    // Style option labels on selection
+    document.querySelectorAll('.option-label input').forEach(input => {
+        input.addEventListener('change', function() {
+            const parent = this.closest('.options');
+            parent.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+            this.closest('.option-label').classList.add('selected');
+        });
+    });
+
+    function collectAnswers() {
+        const answers = {};
+        document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+            const qId = radio.name.replace('q_', '');
+            answers[qId] = radio.value;
+        });
+        return answers;
+    }
+
+    function submitExam() {
+        const answers = collectAnswers();
+        const btn = document.getElementById('submit-exam-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Submitting...';
+
+        fetch(`/student/exam/${examId}/submit`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(answers)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('modal-score').textContent = `${data.score} / ${data.total}`;
+                document.getElementById('modal-percentage').textContent = `${data.percentage}%`;
+                const gradeEl = document.getElementById('modal-grade');
+                gradeEl.textContent = data.grade;
+                gradeEl.className = `badge fs-5 grade-${data.grade}`;
+                document.getElementById('view-result-link').href = `/student/result/${data.result_id}`;
+                
+                const modal = new bootstrap.Modal(document.getElementById('resultModal'));
+                modal.show();
+            } else {
+                alert(data.error || 'Submission failed');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bi bi-send-check"></i> Submit Exam';
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert('An error occurred while submitting. Please try again.');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-send-check"></i> Submit Exam';
+        });
+    }
+
+    // Start timer
+    startExamTimer(durationMinutes, submitExam);
+
+    // Manual submit
+    document.getElementById('submit-exam-btn').addEventListener('click', function() {
+        if (confirm('Are you sure you want to submit your exam? You cannot change answers afterwards.')) {
+            submitExam();
+        }
+    });
+
+    // Prevent accidental page leave
+    window.addEventListener('beforeunload', function(e) {
+        e.preventDefault();
+        e.returnValue = '';
+    });
+});
+</script>
+{% endblock %}

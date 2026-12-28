@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Available Exams{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-pencil-square"></i> Available Exams</h2>
+</div>
+
+<div class="row g-3">
+    {% for exam in exams %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ exam.title }}</h5>
+                <p class="card-text text-muted small">{{ exam.description[:100] if exam.description else 'No description' }}...</p>
+                <ul class="list-unstyled small mb-3">
+                    <li><i class="bi bi-book"></i> {{ exam.course.code }} - {{ exam.course.title }}</li>
+                    <li><i class="bi bi-clock"></i> Duration: {{ exam.duration_minutes }} minutes</li>
+                    <li><i class="bi bi-award"></i> Total Marks: {{ exam.total_marks }}</li>
+                    <li><i class="bi bi-check-circle"></i> Pass Mark: {{ exam.pass_mark }}%</li>
+                </ul>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                {% if exam.id in taken_exam_ids %}
+                    <button class="btn btn-secondary w-100" disabled>Already Taken</button>
+                {% else %}
+                    <a href="{{ url_for('student_start_exam', exam_id=exam.id) }}" class="btn btn-tatu w-100">
+                        <i class="bi bi-play-fill"></i> Start Exam
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            No published exams available at the moment.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

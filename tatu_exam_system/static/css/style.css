@@ -1,0 +1,242 @@
+:root {
+    --tatu-primary: #1a5f2a;      /* Deep green */
+    --tatu-secondary: #ffca2c;    /* Sunglow / Gold */
+    --tatu-dark: #0d3b16;
+    --tatu-light: #f8f9fa;
+    --tatu-gray: #a7acb1;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar-tatu {
+    background: linear-gradient(135deg, var(--tatu-primary), var(--tatu-dark));
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.navbar-tatu .navbar-brand {
+    font-weight: 700;
+    color: white !important;
+    letter-spacing: 0.5px;
+}
+
+.navbar-tatu .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navbar-tatu .nav-link:hover,
+.navbar-tatu .nav-link.active {
+    color: var(--tatu-secondary) !important;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--tatu-primary), #2d7a3e);
+    color: white;
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-tatu {
+    background-color: var(--tatu-primary);
+    border-color: var(--tatu-primary);
+    color: white;
+    font-weight: 500;
+}
+
+.btn-tatu:hover {
+    background-color: var(--tatu-dark);
+    border-color: var(--tatu-dark);
+    color: white;
+}
+
+.btn-tatu-gold {
+    background-color: var(--tatu-secondary);
+    border-color: var(--tatu-secondary);
+    color: #333;
+    font-weight: 600;
+}
+
+.btn-tatu-gold:hover {
+    background-color: #e6b400;
+    border-color: #e6b400;
+    color: #222;
+}
+
+/* Stats cards */
+.stat-card {
+    border-left: 5px solid var(--tatu-secondary);
+    background: white;
+}
+
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--tatu-primary);
+}
+
+.stat-card .stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Login page */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--tatu-primary) 0%, #0d3b16 50%, #1a5f2a 100%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.login-header {
+    background: var(--tatu-secondary);
+    color: #222;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.login-header h3 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.university-name {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 0.25rem;
+}
+
+/* Exam taking */
+.exam-timer {
+    position: sticky;
+    top: 70px;
+    z-index: 100;
+    background: #fff3cd;
+    border: 2px solid var(--tatu-secondary);
+    border-radius: 10px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #856404;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.question-card {
+    border-left: 4px solid var(--tatu-primary);
+    margin-bottom: 1.5rem;
+}
+
+.option-label {
+    display: block;
+    padding: 0.75rem 1rem;
+    margin: 0.4rem 0;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-label:hover {
+    border-color: var(--tatu-primary);
+    background-color: #e8f5e9;
+}
+
+.option-label input:checked + span,
+.option-label.selected {
+    border-color: var(--tatu-primary);
+    background-color: #c8e6c9;
+}
+
+/* Results */
+.grade-badge {
+    font-size: 1.1rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+}
+
+.grade-A { background-color: #28a745; color: white; }
+.grade-B { background-color: #17a2b8; color: white; }
+.grade-C { background-color: #ffc107; color: #333; }
+.grade-D { background-color: #fd7e14; color: white; }
+.grade-E { background-color: #6c757d; color: white; }
+.grade-F { background-color: #dc3545; color: white; }
+
+/* Tables */
+.table thead {
+    background-color: var(--tatu-primary);
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #e8f5e9;
+}
+
+/* Footer */
+.footer-tatu {
+    background: var(--tatu-dark);
+    color: rgba(255,255,255,0.8);
+    padding: 1.5rem 0;
+    margin-top: auto;
+}
+
+/* Utilities */
+.badge-published {
+    background-color: #28a745;
+}
+
+.badge-draft {
+    background-color: #6c757d;
+}
+
+.sidebar-link {
+    color: #333;
+    padding: 0.6rem 1rem;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 0.25rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: var(--tatu-primary);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 1.5rem;
+    }
+}

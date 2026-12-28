@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Student Dashboard</h2>
+    <span class="text-muted">Welcome, {{ current_user.full_name }} 
+        {% if current_user.student_id %}<small>({{ current_user.student_id }})</small>{% endif %}
+    </span>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between">
+                <span><i class="bi bi-pencil-square"></i> Available Exams</span>
+                <a href="{{ url_for('student_exams') }}" class="btn btn-sm btn-light">View All</a>
+            </div>
+            <div class="card-body">
+                {% if pending_exams %}
+                    {% for exam in pending_exams[:5] %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div>
+                            <h6 class="mb-1">{{ exam.title }}</h6>
+                            <small class="text-muted">{{ exam.course.code }} | {{ exam.duration_minutes }} mins | {{ exam.total_marks }} marks</small>
+                        </div>
+                        <a href="{{ url_for('student_start_exam', exam_id=exam.id) }}" class="btn btn-sm btn-tatu">
+                            Start Exam
+                        </a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-4">No pending exams available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between">
+                <span><i class="bi bi-trophy"></i> Recent Results</span>
+                <a href="{{ url_for('student_results') }}" class="btn btn-sm btn-light">View All</a>
+            </div>
+            <div class="card-body">
+                {% if my_results %}
+                    {% for r in my_results[:5] %}
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div>
+                            <h6 class="mb-1">{{ r.exam.title }}</h6>
+                            <small class="text-muted">{{ r.score }}/{{ r.total_marks }} ({{ r.percentage }}%)</small>
+                        </div>
+                        <div>
+                            <span class="badge grade-{{ r.grade }} me-2">{{ r.grade }}</span>
+                            <a href="{{ url_for('student_view_result', result_id=r.id) }}" class="btn btn-sm btn-outline-primary">Details</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted text-center py-4">You have not taken any exams yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
